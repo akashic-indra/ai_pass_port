@@ -12,6 +12,7 @@ const copy = locales[language.code];
 
 // The page shares one scheduler. Scroll changes geometry; time only adds gentle life.
 const reducedQuery = matchMedia("(prefers-reduced-motion: reduce)");
+const compactArtwork = matchMedia("(max-width: 600px)");
 const pauseButton = document.querySelector(".motion-toggle");
 let paused = false;
 try {
@@ -53,9 +54,9 @@ function makeAtlas(color) {
   return atlas;
 }
 let emberAtlas, sageAtlas;
-function drawCharacter(ctx, atlas, index, x, y, alpha) {
+function drawCharacter(ctx, atlas, index, x, y, alpha, width = 14, height = 16) {
   ctx.globalAlpha = clamp(alpha);
-  ctx.drawImage(atlas, index * 14, 0, 14, 16, x - 7, y - 8, 14, 16);
+  ctx.drawImage(atlas, index * 14, 0, 14, 16, x - width / 2, y - height / 2, width, height);
 }
 
 function sizeVisual(visual) {
@@ -159,7 +160,7 @@ async function createArchetype(figure) {
   await image.decode();
   // One wide field contains both the waves and the authored motif silhouette.
   // Sample fewer cells on phones; canvas resolution is capped independently.
-  const columns = innerWidth < 600 ? 96 : 160;
+  const columns = compactArtwork.matches ? 96 : 160;
   const rows = Math.round(columns * 900 / 1440);
   const mask = document.createElement("canvas");
   mask.width = columns;
@@ -187,6 +188,10 @@ async function createArchetype(figure) {
     sector: figure.closest(".sector"), progress: .5, loaded: true };
   visual.draw = (time) => {
     const live = moving();
+    const compact = compactArtwork.matches;
+    // Draw legible glyphs in the narrow field without stretching them vertically.
+    const glyphWidth = compact ? 26 : 14;
+    const glyphHeight = compact ? 30 * visual.aspectCorrection : 16;
     const p = reduced ? .5 : visual.progress;
     const entry = smooth((p - .025) / .2);
     const exit = 1 - smooth((p - .8) / .19);
@@ -200,7 +205,7 @@ async function createArchetype(figure) {
       const ribbon = Math.pow(wave, 7);
       drawCharacter(context, sageAtlas, Math.floor(cell.seed * 8), cell.x,
         cell.y + (live ? Math.sin(cell.x * .007 + phase) * 8 : 0),
-        (.035 + .15 * ribbon) * visibility);
+        ((compact ? .10 : .035) + .15 * ribbon) * visibility, glyphWidth, glyphHeight);
     }
     for (const cell of cells) {
       const assembly = smooth((entry - cell.seed * .3) / .7) * exit;
@@ -217,7 +222,7 @@ async function createArchetype(figure) {
       }
       const char = Math.floor((cell.seed * 8 + (live ? Math.floor(time / 4) : 1)) % 8);
       drawCharacter(context, emberAtlas, char, 720 + x, 450 + y + (1 - entry) * 20,
-        cell.a * assembly * (.43 + .22 * wave));
+        cell.a * assembly * ((compact ? .55 : .43) + .22 * wave), glyphWidth, glyphHeight);
     }
     context.globalAlpha = 1;
   };
