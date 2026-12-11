@@ -9,34 +9,37 @@
     <meta name="theme-color" content="#fff8ec" />
     <meta name="aipass-mirror-endpoint" content="" />
     <meta name="aipass-concierge-url" content="" />
-    <title>AI Passport — Phiếu soi hiện diện AI</title>
+    <title>AIPassport — Phiếu soi hiện diện AI</title>
     <meta
       name="description"
       content="Kiểm tra thông tin công khai, duyệt hồ sơ AI Passport và tạo bản nháp GBP từ cùng một bộ dữ kiện."
     />
-    <meta property="og:title" content="AI Passport — Phiếu soi hiện diện AI" />
+    <meta property="og:title" content="AIPassport — Phiếu soi hiện diện AI" />
     <meta
       property="og:description"
       content="Một phiếu soi mobile để chủ doanh nghiệp kiểm tra, duyệt và chuẩn hóa hồ sơ gốc."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.aipass.io.vn/" />
-    <link rel="canonical" href="https://www.aipass.io.vn/" />
-    <link rel="manifest" href="site.webmanifest" />
-    <link rel="icon" href="favicon-32x32.png" />
-    <link rel="stylesheet" href="src/styles.css" />
+    <meta property="og:url" content="https://aipass.io.vn/aipassport/" />
+    <meta property="og:site_name" content="AIPassport" />
+    <meta property="og:locale" content="vi_VN" />
+    <link rel="canonical" href="https://aipass.io.vn/aipassport/" />
+    <link rel="manifest" href="/aipassport/site.webmanifest" />
+    <link rel="icon" href="/favicon-32x32.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="AI Passport trang chủ"
         ><span class="brand-mark" aria-hidden="true">AI</span
         ><span
-          ><strong>AI Passport</strong><small>PHIẾU SOI PILOT</small></span
+          ><strong>AIPassport</strong><small>PHIẾU SOI PILOT</small></span
         ></a
       >
       <button class="header-link" type="button" data-action="resume">
         Mở bản nháp
       </button>
+      <a class="header-link" href="/">Về AIpass ↗</a>
     </header>
     <main id="top">
       <section
@@ -56,6 +59,10 @@
         </div>
         <p class="step-label" id="stepLabel">Bước 1/4 · Nhập business</p>
         <div id="pilotNotice" class="notice" role="status" hidden></div>
+        <p class="pilot-data-note">
+          Khi thử, ưu tiên dữ liệu mẫu và tránh nhập dữ liệu cá nhân nhạy cảm.
+          <a href="/legal/#privacy">Cách pilot xử lý dữ liệu</a>
+        </p>
         <div id="pilotView" class="pilot-view"></div>
       </section>
       <section class="hero page-width" aria-labelledby="hero-title">
@@ -154,9 +161,10 @@
       </aside>
     </main>
     <footer class="site-footer page-width">
-      <span>AI Passport · aipass.io.vn</span
+      <span>AIPassport · aipass.io.vn</span
       ><span>Hồ sơ gốc do chủ business duyệt</span>
+      <a href="/legal/">Pháp lý &amp; hỗ trợ</a>
     </footer>
-    <script type="module" src="src/app.js"></script>
+    <script type="module" src="/src/app.js"></script>
   </body>
 </html>

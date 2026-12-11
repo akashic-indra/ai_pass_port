@@ -7,18 +7,18 @@ const output = path.join(root, "dist");
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 
-// A public export only. Sites supplies the supported server/deployment artifacts.
-// Never copy the entire repository: it also holds backend source and research.
+// Export the public AIPassport files with their canonical same-origin paths.
 const files = [
-  "index.html",
   "src/app.js",
   "src/mirror-client.js",
   "src/pilot-state.js",
   "src/styles.css",
+  "src/sw-migration.js",
+  "aipassport/index.html",
+  "aipassport/sw.js",
+  "aipassport/site.webmanifest",
   "sw.js",
-  "site.webmanifest",
-  "robots.txt",
-  "sitemap.xml",
+  "site.webmanifest"
 ];
 for (const file of await readdir(root)) {
   if (
@@ -41,6 +41,3 @@ for (const file of await readdir(path.join(root, "assets"))) {
       path.join(output, "assets", file),
     );
 }
-console.log(
-  "Public frontend exported to dist/. Backend and Sites deployment artifacts are separate.",
-);

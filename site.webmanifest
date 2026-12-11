@@ -1,6 +1,7 @@
 {
-  "name": "AI Passport",
-  "short_name": "AIPass",
+  "id": "/",
+  "name": "AIPassport",
+  "short_name": "AIPassport",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -16,7 +17,7 @@
   "theme_color": "#fff8ec",
   "background_color": "#fff8ec",
   "display": "standalone",
-  "start_url": "/#pilot",
-  "scope": "/",
+  "start_url": "/aipassport/#pilot",
+  "scope": "/aipassport/",
   "description": "Phiếu soi và hồ sơ gốc AI Passport cho business local."
 }

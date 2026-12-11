@@ -59,6 +59,7 @@ a {
   top: 0;
   z-index: 20;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
@@ -109,6 +110,7 @@ a {
   background: rgba(190, 90, 36, 0.1);
   font-size: 12px;
   font-weight: 900;
+  text-decoration: none;
 }
 .hero {
   padding-top: clamp(42px, 10vw, 96px);
@@ -748,4 +750,16 @@ a:focus-visible {
   *::after {
     transition: none !important;
   }
+}
+
+.pilot-data-note {
+  margin: 10px 0 14px;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+
+.pilot-data-note a,
+.site-footer a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }

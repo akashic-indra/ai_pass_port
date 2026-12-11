@@ -1,60 +1,17 @@
-const CACHE = "aipass-pilot-shell-v2";
-const APP_SHELL = [
-  "/",
-  "/index.html",
-  "/src/styles.css",
-  "/src/app.js",
-  "/src/pilot-state.js",
-  "/src/mirror-client.js",
-  "/site.webmanifest",
-  "/favicon-32x32.png",
-  "/android-chrome-192x192.png",
-  "/android-chrome-512x512.png",
-];
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)));
-});
+// Retirement worker for the old root-scoped pilot. No fetch handler means the
+// corporate root, APIs, assets and callbacks go to the network normally.
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key.startsWith("aipass-pilot-") && key !== CACHE)
-            .map((key) => caches.delete(key)),
-        ),
-      ),
-  );
-});
-self.addEventListener("fetch", (event) => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (
-    request.method !== "GET" ||
-    url.origin !== self.location.origin ||
-    url.search ||
-    !APP_SHELL.includes(url.pathname)
-  )
-    return;
-  // API, source evidence and arbitrary GET responses never enter this cache.
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok && !response.redirected) {
-          const copy = response.clone();
-          event.waitUntil(
-            caches.open(CACHE).then((cache) => cache.put(request, copy)),
-          );
-        }
-        return response;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request, { cacheName: CACHE });
-        if (cached) return cached;
-        if (request.mode === "navigate")
-          return caches.match("/index.html", { cacheName: CACHE });
-        return Response.error();
-      }),
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((key) => key.startsWith("aipass-pilot-"))
+          .map((key) => caches.delete(key)),
+      );
+      await self.clients.claim();
+      await self.registration.unregister();
+    })(),
   );
 });

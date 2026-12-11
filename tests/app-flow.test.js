@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import * as model from "../src/pilot-state.js";
 import { createMirrorClient } from "../src/mirror-client.js";
 
-const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const html = await readFile(new URL("../aipassport/index.html", import.meta.url), "utf8");
 const source = (
   await readFile(new URL("../src/app.js", import.meta.url), "utf8")
 ).replace(/^import[\s\S]*?from\s*["'][^"']+["'];\s*/gm, "");
@@ -18,7 +18,7 @@ function setup({
   },
 } = {}) {
   const dom = new JSDOM(html, {
-    url: "https://www.aipass.io.vn/",
+    url: "https://www.aipass.io.vn/aipassport/",
     runScripts: "outside-only",
   });
   const w = dom.window;
