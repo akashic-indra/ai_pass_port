@@ -1,5 +1,7 @@
 # Bộ tài liệu planning — Gemini chatbot module “Soi Gương AI”
 
+> **Hướng triển khai hiện hành:** đọc [Định hướng sản phẩm và bàn giao pilot](../product-direction-vi.md) trước. Bộ tài liệu dưới đây ghi lại blueprint M0–M2 và các guardrail kỹ thuật. Khi có khác biệt về luồng, ưu tiên hoặc tiêu chí hoàn thành pilot, áp dụng tài liệu hiện hành.
+
 > Trạng thái: **Planning blueprint + M0 technical spike đã sẵn sàng để bắt đầu M1**
 > Ngày cập nhật: **2026-06-07**
 > Phạm vi: customer-facing mini application chạy trong landing page `aipass.io.vn`.

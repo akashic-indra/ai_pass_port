@@ -13,7 +13,10 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#06122f",
-  "background_color": "#06122f",
-  "display": "standalone"
+  "theme_color": "#fff8ec",
+  "background_color": "#fff8ec",
+  "display": "standalone",
+  "start_url": "/#pilot",
+  "scope": "/",
+  "description": "Phiếu soi và hồ sơ gốc AI Passport cho business local."
 }
