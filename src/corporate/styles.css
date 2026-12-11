@@ -185,20 +185,14 @@ html:lang(zh-Hans) h1,html:lang(zh-Hans) h2{letter-spacing:0;line-height:1.65}
 }
 @container (max-width:500px){.mobile-menu nav{grid-template-columns:1fr}}
 
-.contact-placeholder-note{width:100%;font-size:11px;color:var(--ascii-luminous)}
-.contact-placeholder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;width:100%;margin:0}
-.contact-placeholder-grid>div{min-width:0}
-.contact-placeholder-grid dt{font-size:11px;margin-bottom:8px}
-.contact-placeholder-grid dd{margin:0;color:var(--ivory-mist);font-size:14px;overflow-wrap:anywhere}
-@media(max-width:600px){.contact-placeholder-grid{grid-template-columns:1fr;gap:24px}}
 
-/* Official company details: Vietnamese name leads, international name follows. */
+/* Brand-story navigation and company information in the footer. */
 .about-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px;margin-top:34px;padding:12px 0;font-size:12px}
 .about-links a{display:inline-flex;align-items:center;gap:12px;min-height:44px}
 .about-links a span{color:var(--ascii-luminous)}
 .company-profile{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.8fr);margin-top:16px}
 .company-profile-heading{padding:34px 32px;border-right:1px solid var(--line);min-width:0}
-.company-profile-heading h3{font-size:27px;line-height:1.5;margin:18px 0 20px;letter-spacing:-.6px}
+.company-profile-heading h2{font-size:27px;line-height:1.5;margin:18px 0 20px;letter-spacing:-.6px}
 .company-profile-heading>p:last-child{color:var(--text-secondary);font-size:13px;line-height:1.9}
 .company-details{margin:0;padding:10px 32px;min-width:0}
 .company-detail{display:grid;grid-template-columns:minmax(140px,.7fr) minmax(0,1.8fr);gap:24px;padding:22px 0;align-items:baseline}
@@ -210,25 +204,17 @@ html:lang(zh-Hans) h1,html:lang(zh-Hans) h2{letter-spacing:0;line-height:1.65}
 .company-detail-brandName dd{font-size:18px;font-weight:500}
 .company-detail a{display:inline-flex;align-items:center;gap:14px;min-height:44px}
 .company-detail a>span{color:var(--ascii-luminous)}
-.footer-company{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:28px 56px;border-top:1px solid var(--line);padding-top:30px;margin-top:34px}
-.footer-company-name{font-size:17px;line-height:1.7;font-weight:400}
-.footer-company-international{font-size:12px;line-height:1.9;color:var(--text-secondary);max-width:700px;margin-top:8px}
-.footer-company-abbreviated{font-size:11px;color:var(--text-secondary);margin-top:10px}
-.footer-company-links{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:12px}
-.footer-company-links>.text-link{font-size:12px}
-.footer-company-website{display:inline-flex;align-items:center;min-height:44px;color:var(--text-secondary)}
-.footer-company+.footer-bottom{margin-top:28px}
 @media(max-width:960px){
   .company-profile{grid-template-columns:1fr}
   .company-profile-heading{border-right:0;border-bottom:1px solid var(--line);padding:28px 32px}
-  .company-profile-heading h3{margin-block:12px;font-size:26px}
+  .company-profile-heading h2{margin-block:12px;font-size:26px}
   .company-profile-heading>p:last-child{max-width:560px}
 }
 @media(max-width:600px){
   .about-links{margin-top:20px;gap:4px 20px;font-size:11px}
   .company-profile{margin-top:10px}
   .company-profile-heading{padding:26px 22px}
-  .company-profile-heading h3{font-size:25px}
+  .company-profile-heading h2{font-size:25px}
   .company-details{padding:0 22px}
   .company-detail{grid-template-columns:minmax(0,1fr);gap:7px;padding:21px 0}
   .company-detail dt{font-size:11px}
@@ -236,9 +222,15 @@ html:lang(zh-Hans) h1,html:lang(zh-Hans) h2{letter-spacing:0;line-height:1.65}
   .company-detail-vietnameseName dd{font-size:19px}
   .company-detail-internationalName dd{font-size:14px}
   .company-detail-brandName dd{font-size:18px}
-  .footer-company{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:26px;margin-top:28px}
-  .footer-company-name{font-size:16px}
-  .footer-company-international{font-size:12px}
-  .footer-company-links{align-items:flex-start;gap:0}
-  .footer-company+.footer-bottom{margin-top:22px}
+}
+
+.pilot-preview { padding-block: 20px 42px; scroll-margin-top: 80px; }
+.pilot-preview-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(22px, 4vw, 48px); }
+.pilot-preview h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+.pilot-preview p { font-size: 1rem; line-height: 1.6; max-width: 60ch; }
+.pilot-preview-intro { margin-block: 10px 4px; }
+.pilot-preview .button { flex-shrink: 0; }
+.site-footer .company-profile { margin-top: 32px; }
+@media (max-width: 780px) {
+  .pilot-preview-panel { flex-direction: column; align-items: flex-start; }
 }

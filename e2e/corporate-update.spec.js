@@ -29,7 +29,7 @@ test("PWA updates wait for the visitor and preserve the independent product cach
     });
     release=2;
     await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration("/");await r.update();});
-    await expect(page.locator(".app-status")).toContainText("A new version of AIpass is available.");
+    await expect(page.locator(".app-status")).toContainText("A new version of AIPS is available.");
     expect(await page.evaluate(()=>window.revisionSentinel)).toBe("keep-until-approved");
     await Promise.all([page.waitForEvent("load"), page.locator(".update-button").click()]);
     expect(await page.evaluate(()=>window.revisionSentinel)).toBe(undefined);

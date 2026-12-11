@@ -8,7 +8,8 @@ for (const language of languages) {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(language.path);
     await expect(page.locator("html")).toHaveAttribute("lang", language.tag);
-    await expect(page.locator(".hero")).not.toContainText("AIPassport");
+    await expect(page.locator(".hero a[href='#aipassport-demo']")).toBeVisible();
+    await expect(page.locator("#aipassport-demo a[href='/aipassport/']")).toBeVisible();
     await expect(page.locator("header")).not.toContainText("AIPassport");
     await expect(page.locator("#contact")).not.toContainText("AIPassport");
     await expect(page.locator(".product-entry h4")).toHaveText("AIPassport");
@@ -16,7 +17,7 @@ for (const language of languages) {
     await expect(page.locator(".company-detail-vietnameseName dd")).toHaveText("Công ty TNHH MTV AIpass");
     await expect(page.locator(".company-detail-internationalName dd")).toHaveText("Akashic Indra People and Systems Solutions Company Limited");
     await expect(page.locator(".company-detail-abbreviatedName dd")).toHaveText("AIPASS CO., LTD.");
-    await expect(page.locator(".footer-company-name")).toHaveText("Công ty TNHH MTV AIpass");
+    await expect(page.locator("footer #company-information")).toBeVisible();
     const copy = locales[language.code];
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({width, height:900});

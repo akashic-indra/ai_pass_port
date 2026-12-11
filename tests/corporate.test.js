@@ -71,12 +71,9 @@ test("corporate copy and navigation are available without JavaScript; archetypes
     doc.querySelector('[type="application/ld+json"]').textContent,
   )["@graph"]) {
     if (schema["@type"] === "Organization") {
-      assert.equal(schema.name, "AIpass");
-      assert.equal(schema.legalName, "Công ty TNHH MTV AIpass");
-      assert.deepEqual(schema.alternateName, [
-        "Akashic Indra People and Systems Solutions Company Limited",
-        "AIPASS CO., LTD.",
-      ]);
+      assert.equal(schema.name, "AIPS · Akashic Indra");
+      assert.equal(schema.legalName, undefined);
+      assert.deepEqual(schema.alternateName, ["Akashic Indra", "AIPS"]);
     }
     assert.equal(schema.address, undefined);
   }
@@ -101,11 +98,14 @@ test("every locale has a complete translation tree and static, reciprocal SEO li
       "Công ty TNHH MTV AIpass",
       "Akashic Indra People and Systems Solutions Company Limited",
       "AIPASS CO., LTD.",
-      "AIpass",
+      "AIPS · Akashic Indra",
       "aipass.io.vn",
     ]);
-    assert.doesNotMatch(profile.textContent,/dự kiến|proposed|tentative|拟定/i);
-    assert.equal(doc.querySelector(".footer-company-name").textContent,"Công ty TNHH MTV AIpass");
-    assert.equal(doc.querySelectorAll('header a[href="/aipassport/"], .hero a[href="/aipassport/"], #contact a[href="/aipassport/"]').length,0);
+    assert.match(profile.textContent, /dự kiến|proposed|拟定/i);
+    assert.equal(profile.closest("footer"), doc.querySelector("footer"));
+    const preview = doc.querySelector("#aipassport-demo");
+    assert.equal(preview.previousElementSibling, doc.querySelector(".hero"));
+    assert.ok(preview.querySelector('a[href="/aipassport/"]'));
+    assert.doesNotMatch(doc.querySelector("#contact").textContent, /aipass\.example/);
   }
 });

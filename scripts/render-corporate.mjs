@@ -25,19 +25,19 @@ const companyProfile = (c) => {
     ["brandName", "en"],
     ["website", "en"],
   ];
-  return `<section class="company-profile floating-panel" id="company-information" aria-labelledby="company-information-title"><div class="company-profile-heading"><p class="section-index">${c.company.kicker}</p><h3 id="company-information-title">${c.company.title}</h3><p>${c.company.summary}</p></div><dl class="company-details">${fields.map(([key, lang]) => `<div class="company-detail company-detail-${key}"><dt>${c.company[key]}</dt><dd lang="${lang}">${key === "website" ? `<a href="${companyIdentity.website}">${new URL(companyIdentity.website).hostname} ${arrow}</a>` : escape(companyIdentity[key])}</dd></div>`).join("")}</dl></section>`;
+  return `<section class="company-profile floating-panel" id="company-information" aria-labelledby="company-information-title"><div class="company-profile-heading"><p class="section-index">${c.company.kicker}</p><h2 id="company-information-title">${c.company.title}</h2><p>${c.company.summary}</p></div><dl class="company-details">${fields.map(([key, lang]) => `<div class="company-detail company-detail-${key}"><dt>${c.company[key]}</dt><dd lang="${lang}">${key === "website" ? `<a href="${companyIdentity.website}">${new URL(companyIdentity.website).hostname} ${arrow}</a>` : escape(companyIdentity[key])}</dd></div>`).join("")}</dl></section>`;
 };
-const aboutNavigation = (c) => `<nav class="about-links" aria-label="${c.company.aboutNavigation}"><a href="#company-information">${c.company.title} <span aria-hidden="true">↓</span></a><a href="#brand-story-title">${c.ui.brandStory} <span aria-hidden="true">↓</span></a><a href="#philosophy">${c.company.philosophyLink} <span aria-hidden="true">↗</span></a></nav>`;
-const footerIdentity = (c) => `<div class="footer-company" aria-labelledby="footer-company-name"><div class="footer-company-names"><p class="footer-company-name" id="footer-company-name" lang="vi">${escape(companyIdentity.vietnameseName)}</p><p class="footer-company-international" lang="en">${escape(companyIdentity.internationalName)}</p><p class="footer-company-abbreviated" lang="en">${escape(companyIdentity.abbreviatedName)}</p></div><div class="footer-company-links"><a class="text-link" href="#company-information">${c.company.title} ${arrow}</a><a class="footer-company-website" href="${companyIdentity.website}">${new URL(companyIdentity.website).hostname}</a></div></div>`;
+const aboutNavigation = (c) => `<nav class="about-links" aria-label="${c.company.aboutNavigation}"><a href="#brand-story-title">${c.ui.brandStory} <span aria-hidden="true">↓</span></a><a href="#philosophy">${c.company.philosophyLink} <span aria-hidden="true">↗</span></a></nav>`;
 const pillars = (c) => `<div class="pillar-grid" aria-label="${c.ui.pillars}">${c.pillars.map((p, i) => `<a class="pillar floating-panel" href="#${["products", "solutions", "research"][i]}"><span class="card-meta">${p.number}</span><h3>${p.name}</h3><p>${p.text}</p><span aria-hidden="true">↗</span></a>`).join("")}</div>`;
 const catalog = (c) => `<div class="product-catalog" aria-labelledby="catalog-title"><h3 id="catalog-title" class="subsection-title">${c.ui.portfolio}</h3><article class="product-entry floating-panel"><div class="product-identity"><span class="card-meta">${c.ui.productCategory}</span><h4>${c.product.name}</h4><span class="product-status">${c.ui.productStatus}</span></div><div class="product-description"><p class="product-title">${c.product.title}</p><p>${c.product.text}</p></div><a class="text-link" href="/aipassport/">${c.ui.openProduct} ${arrow}</a></article></div><div class="solution-entry floating-panel" id="solutions" aria-labelledby="solutions-title"><span class="section-index">02 / ${c.pillars[1].name}</span><h3 id="solutions-title">${c.ui.solutionTitle}</h3><p>${c.ui.solutionText}</p><a class="text-link" href="#contact">${c.ui.solutionLink} ${arrow}</a></div>`;
-const contact = (c) => `<div class="contact-grid">${c.contactTopics.map(([title, text]) => `<article class="floating-panel"><h3>${title}</h3><p>${text}</p></article>`).join("")}</div><div class="contact-channels floating-panel">${contactChannels.length ? contactChannels.map(({ href, label }) => `<a class="text-link" href="${escape(href)}">${escape(label)} ${arrow}</a>`).join("") : `<p class="contact-placeholder-note">${c.ui.contactPending}</p><dl class="contact-placeholder-grid">${[[c.ui.contactEmail, "hello@aipass.example"], [c.ui.contactPhone, "+84 (•••) ••• •••"], [c.ui.contactZalo, c.ui.contactZaloValue]].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>`}</div>`;
+const contact = (c) => `<div class="contact-channels floating-panel">${contactChannels.length ? contactChannels.map(({ href, label }) => `<a class="text-link" href="${escape(href)}">${escape(label)}</a>`).join("") : `<p>${c.ui.contactPending}</p>`}</div>`;
+const pilotPreview = (c) => `<section id="aipassport-demo" class="pilot-preview wrap" aria-labelledby="pilot-preview-title"><div class="pilot-preview-panel floating-panel"><div><h2 id="pilot-preview-title">${c.product.name}</h2><p class="pilot-preview-intro">${c.ui.demoIntro}</p><p>${c.ui.demoBenefit}</p></div><a class="button primary" href="/aipassport/">${c.ui.demoLabel}</a></div></section>`;
 
 function page(language) {
   const c = locales[language.code];
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": `${origin}/#organization`, name: companyIdentity.brandName, legalName: companyIdentity.vietnameseName, alternateName: [companyIdentity.internationalName, companyIdentity.abbreviatedName], url: companyIdentity.website, slogan: c.hero.slogan, description: c.description, logo: `${origin}/assets/brand/frozen-mark.svg` },
-    { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: "AIpass", inLanguage: languages.map((l) => l.tag), publisher: { "@id": `${origin}/#organization` } },
+    { "@type": "Organization", "@id": `${origin}/#organization`, name: companyIdentity.brandName, alternateName: ["Akashic Indra", "AIPS"], url: companyIdentity.website, slogan: c.hero.slogan, description: c.description, logo: `${origin}/assets/brand/frozen-mark.svg` },
+    { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: companyIdentity.brandName, inLanguage: languages.map((l) => l.tag), publisher: { "@id": `${origin}/#organization` } },
     { "@type": "WebPage", url: origin + language.path, name: c.title, description: c.description, inLanguage: language.tag, isPartOf: { "@id": `${origin}/#website` } },
   ] };
   return `<!doctype html>
@@ -49,7 +49,7 @@ function page(language) {
   <meta name="theme-color" content="#171A2F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AIpass" />
+  <meta name="apple-mobile-web-app-title" content="${companyIdentity.brandName}" />
   <title>${c.title}</title>
   <meta name="description" content="${escape(c.description)}" />
   <link rel="canonical" href="${origin}${language.path}" />
@@ -57,14 +57,14 @@ function page(language) {
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="${language.og}" />
   ${languages.filter((l) => l.code !== language.code).map((l) => `<meta property="og:locale:alternate" content="${l.og}" />`).join("\n  ")}
-  <meta property="og:site_name" content="AIpass" />
+  <meta property="og:site_name" content="${companyIdentity.brandName}" />
   <meta property="og:title" content="${c.title}" />
   <meta property="og:description" content="${escape(c.description)}" />
   <meta property="og:url" content="${origin}${language.path}" />
   <meta property="og:image" content="${origin}/assets/brand/social-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AIpass — Learn, and Love." />
+  <meta property="og:image:alt" content="${c.title}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
@@ -77,25 +77,26 @@ function page(language) {
 <body>
   <a class="skip-link" href="#main">${c.ui.skip}</a>
   <header class="site-header"><div class="header-inner wrap">
-    <a class="brand" href="${language.path}" aria-label="${c.ui.home}">${mark()}<span>AIpass</span></a>
+    <a class="brand" href="${language.path}" aria-label="${c.ui.home}">${mark()}<span>${companyIdentity.brandName}</span></a>
     <nav id="navigation" class="desktop-navigation" aria-label="${c.ui.navigation}">${navLinks(c)}</nav>
     <div class="header-controls"><details class="language-menu"><summary class="language-toggle" aria-label="${c.ui.language}">${flag(language.flag)}<span>${language.short}</span><span class="chevron" aria-hidden="true">⌄</span></summary>${languageLinks(language, c, "language-options")}</details>
     <details class="mobile-menu"><summary class="menu-toggle">${c.ui.menu}<span aria-hidden="true">☰</span></summary><nav id="mobile-navigation" aria-label="${c.ui.navigation}">${navLinks(c)}</nav></details></div>
   </div></header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>${c.hero.eyebrow}</p><p class="slogan" lang="en">${c.hero.slogan}</p><h1 id="hero-title">${c.hero.heading[0]}<br/><span>${c.hero.heading[1]}</span></h1><p class="hero-description">${c.description}</p><div class="hero-actions"><a class="button primary" href="#about">${c.hero.primary} ${arrow}</a><a class="text-link" href="#products">${c.hero.secondary} <span aria-hidden="true">↓</span></a></div></div>
+      <div class="hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>${c.hero.eyebrow}</p><p class="slogan" lang="en">${c.hero.slogan}</p><h1 id="hero-title">${c.hero.heading[0]}<br/><span>${c.hero.heading[1]}</span></h1><p class="hero-description">${c.description}</p><div class="hero-actions"><a class="button primary" href="#aipassport-demo">${c.ui.demoLabel} ${arrow}</a><a class="text-link" href="#about">${c.hero.primary} <span aria-hidden="true">↓</span></a></div></div>
       <div class="hero-visual"><div class="living-mark" role="img" aria-label="${c.ui.mark}">${mark("mark-fallback")}<canvas width="660" height="280" hidden aria-hidden="true"></canvas></div><div class="mark-caption"><span aria-hidden="true">A · I · P · S</span><a href="#brand-story-title" lang="en">Akashic / Indra / People / System <span aria-hidden="true">↗</span></a></div></div>
       <div class="hero-bottom"><span>${c.hero.note}</span><a href="#about">${c.ui.explore} <span aria-hidden="true">↓</span></a><button class="motion-toggle" type="button" aria-pressed="false" hidden>${c.ui.pause}</button></div>
     </section>
+    ${pilotPreview(c)}
     <div class="sections">${c.sections.map((s, i) => `<section class="sector sector-${s.id} ${i % 2 ? "reverse" : ""}" id="${s.id}" aria-labelledby="${s.id}-title">
       ${artwork(s, i, c)}
       <div class="sector-content wrap"><div class="sector-heading"><span class="section-index">0${i + 1} / ${s.kicker}</span><span class="section-rule" aria-hidden="true"></span></div>
       <div class="sector-main"><div class="sector-copy floating-panel"><h2 id="${s.id}-title">${s.title}</h2>${s.paragraphs.map((p) => `<p>${p}</p>`).join("")}<p class="section-note">${s.note}</p>${s.link ? `<a class="text-link" href="${s.link[0]}">${s.link[1]} ${arrow}</a>` : ""}</div></div>
-      ${s.id === "about" ? aboutNavigation(c) + companyProfile(c) + brandStory(c) : s.id === "philosophy" ? `<div class="values-grid">${c.values.map(([title, text]) => `<article class="floating-panel"><h3>${title}</h3><p>${text}</p></article>`).join("")}</div>` + pillars(c) : s.id === "products" ? catalog(c) : s.id === "contact" ? contact(c) : ""}
+      ${s.id === "about" ? aboutNavigation(c) + brandStory(c) : s.id === "philosophy" ? `<div class="values-grid">${c.values.map(([title, text]) => `<article class="floating-panel"><h3>${title}</h3><p>${text}</p></article>`).join("")}</div>` + pillars(c) : s.id === "products" ? catalog(c) : s.id === "contact" ? contact(c) : ""}
       </div></section>`).join("\n")}</div>
   </main>
-  <footer class="site-footer wrap"><div class="footer-main"><div><a class="brand" href="${language.path}" aria-label="${c.ui.home}">${mark()}<span>AIpass</span></a><p lang="en">Learn, and Love.</p></div><nav aria-label="${c.ui.navigation}">${navLinks(c)}</nav><div class="footer-app"><button class="text-link install-button" type="button" hidden>${c.ui.install} <span aria-hidden="true">↓</span></button>${languageLinks(language, c, "footer-languages")}</div></div>${footerIdentity(c)}<div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} ${companyIdentity.abbreviatedName}</span><span>${c.footer}</span><a href="#main">${c.ui.top} ↑</a></div></footer>
+  <footer class="site-footer wrap"><div class="footer-main"><div><a class="brand" href="${language.path}" aria-label="${c.ui.home}">${mark()}<span>${companyIdentity.brandName}</span></a><p lang="en">Learn, and Love.</p></div><nav aria-label="${c.ui.navigation}">${navLinks(c)}</nav><div class="footer-app"><button class="text-link install-button" type="button" hidden>${c.ui.install} <span aria-hidden="true">↓</span></button>${languageLinks(language, c, "footer-languages")}</div></div>${companyProfile(c)}<div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} ${companyIdentity.brandName}</span><span>${c.footer}</span><a href="#main">${c.ui.top} ↑</a></div></footer>
   <div class="app-status" role="status" aria-live="polite" hidden><span></span><button type="button" class="update-button" hidden>${c.ui.updateAction}</button></div>
   <dialog class="install-dialog" aria-labelledby="install-title"><button class="dialog-close" type="button" aria-label="${c.ui.close}">×</button><h2 id="install-title">${c.ui.installTitle}</h2><p>${c.ui.installText}</p><p class="install-instructions"></p></dialog>
   <script type="module" src="/src/corporate/app.js"></script>
