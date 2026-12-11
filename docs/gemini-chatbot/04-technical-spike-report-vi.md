@@ -1,5 +1,7 @@
 # M0 technical spike report — “Soi Gương AI”
 
+> **Bối cảnh lịch sử.** Xem [định hướng ChatGPT Business Hub](../CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) cho các quyết định sản phẩm và kỹ thuật hiện hành. Nội dung dưới đây ghi lại nghiên cứu, đề xuất hoặc hành vi pilot tại thời điểm soạn.
+
 > Trạng thái: **M0 hoàn tất đủ điều kiện bắt đầu M1**  
 > Ngày chạy spike: **2026-06-07 UTC**  
 > Phạm vi: xác minh Gemini pipeline cho MVP Slice 1 trước khi build guided frontend shell và live semantic mirror.

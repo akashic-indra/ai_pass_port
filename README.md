@@ -1,6 +1,6 @@
 # AI Passport
 
-AI Passport helps local businesses keep one owner-approved source profile and turn it into channel-specific outputs.
+AIPassport chọn OpenAI và ChatGPT Business Hub làm thị trường đầu tiên. Mục tiêu là giúp doanh nghiệp Việt được khách chưa biết tên tìm thấy trong ChatGPT. Đọc [định hướng hiện hành](docs/CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) trước khi chọn công việc sản phẩm hoặc kiến trúc. Phần dưới mô tả pilot đã có.
 
 ## Pilot currently implemented
 
@@ -11,9 +11,9 @@ The pilot is a mobile-first **Phiếu soi** flow:
 3. Fill and owner-approve the minimum AI Passport profile.
 4. Generate a GBP update draft and a Passport preview from the same approved data.
 
-The default intake reports insufficient sources until a live endpoint is configured; a separate example path is explicitly labelled as demo. Live review uses same-origin `POST /api/mirror`; it requires the ChatGPT Sites backend to return the documented JSON contract. The client does not call Apps Script, does not accept localStorage endpoint overrides, and does not silently turn failed live requests into demo results.
+The default intake reports insufficient sources until a live endpoint is configured; a separate example path is explicitly labelled as demo. Live review uses same-origin `POST /api/mirror`; a compatible same-origin backend can implement the documented JSON contract. The client does not call Apps Script, does not accept localStorage endpoint overrides, and does not silently turn failed live requests into demo results.
 
-Drafts entered by the owner are stored locally only when they choose Save, for up to 30 days, with deletion controls. The future Sites backend should persist canonical sessions, source evidence, profiles, approvals and outputs in server-side storage, with authorization enforced on the server.
+Drafts entered by the owner are stored locally only when they choose Save, for up to 30 days, with deletion controls.
 
 ## Run checks
 
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-`dist/` is a public frontend export. It includes the app shell and public assets, but no server implementation or secrets. ChatGPT Sites should adapt this source to its supported runtime, add the `/api/mirror` handler and D1/R2 bindings only when needed, then save a version before deploying.
+`dist/` is a public frontend export. It includes the app shell and public assets, but no server implementation or secrets.
 
 ## Preview locally
 
@@ -35,8 +35,8 @@ npm run build
 python3 -m http.server 8000 --directory dist
 ```
 
-Open [localhost:8000](http://localhost:8000). The demo works without a backend; live review requires the Sites API on the same origin.
+Open [localhost:8000](http://localhost:8000). The demo works without a backend; live review requires a compatible API on the same origin.
 
-## Product handoff
+## Tài liệu pilot
 
-Read [product direction and pilot handoff](docs/product-direction-vi.md) before changing the flow. The older Apps Script/Gemini documents remain an archive; they are not the pilot backend contract. See [handoff](docs/HANDOFF.md) and [pilot implementation notes](docs/pilot-implementation-vi.md) for the current client contract, storage boundary and acceptance checks.
+[Handoff](docs/HANDOFF.md) và [implementation notes](docs/pilot-implementation-vi.md) mô tả hợp đồng client, lưu trữ và phép thử của pilot.
