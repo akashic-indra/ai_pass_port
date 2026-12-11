@@ -1,42 +1,59 @@
-# AI Passport
+# AIpass / AIPassport
 
-AI Passport helps local businesses keep one owner-approved source profile and turn it into channel-specific outputs.
+AIpass corporate homepage and the existing AIPassport pilot share one static build. The production frontend has no third-party JavaScript runtime dependencies.
 
-## Pilot currently implemented
+- `/`, `/en/`, `/zh/`: complete Vietnamese, English and Simplified Chinese AIpass corporate pages, persistent navigation, flag language selector and five full-width scroll-responsive ASCII fields.
+- `/aipassport/`: preserved owner-reviewed pilot: seed → review → location confirmation → profile → approval → GBP draft + Passport preview.
+- `/api/mirror`: existing same-origin contract; no server is added by this refactor. Empty endpoint configuration remains an honest insufficient-source/manual flow, with a separate labelled example.
 
-The pilot is a mobile-first **Phiếu soi** flow:
+## Development
 
-1. Enter a business name with an area or public Maps link.
-2. Review the candidate, source status, observation time and missing signals.
-3. Fill and owner-approve the minimum AI Passport profile.
-4. Generate a GBP update draft and a Passport preview from the same approved data.
-
-The default intake reports insufficient sources until a live endpoint is configured; a separate example path is explicitly labelled as demo. Live review uses same-origin `POST /api/mirror`; it requires the ChatGPT Sites backend to return the documented JSON contract. The client does not call Apps Script, does not accept localStorage endpoint overrides, and does not silently turn failed live requests into demo results.
-
-Drafts entered by the owner are stored locally only when they choose Save, for up to 30 days, with deletion controls. The future Sites backend should persist canonical sessions, source evidence, profiles, approvals and outputs in server-side storage, with authorization enforced on the server.
-
-## Run checks
-
-Use Node.js 22 or newer. Run `npm ci` to install the development test dependency (jsdom). Production frontend has no bundled third-party dependencies.
+Node.js 22+.
 
 ```sh
 npm ci
 npm run check
 npm test
 npm run build
+npm run preview
 ```
 
-`dist/` is a public frontend export. It includes the app shell and public assets, but no server implementation or secrets. ChatGPT Sites should adapt this source to its supported runtime, add the `/api/mirror` handler and D1/R2 bindings only when needed, then save a version before deploying.
-
-## Preview locally
+Preview: `http://127.0.0.1:8765/`. The server exposes `dist/` only and returns 404 for unknown paths. It does not provide a live API. Never expose the repository root as a public directory.
 
 ```sh
-npm run build
-python3 -m http.server 8000 --directory dist
+npx playwright install chromium
+npm run test:browser
+npm run report:size
+# With npm run preview already running:
+npm run capture
 ```
 
-Open [localhost:8000](http://localhost:8000). The demo works without a backend; live review requires the Sites API on the same origin.
+Playwright and axe are development-only. Browser evidence is saved under ignored `artifacts/corporate/`. `AIPASS_BROWSER_PATH` can select a compatible existing Chromium executable.
 
-## Product handoff
+## Editing
 
-Read [product direction and pilot handoff](docs/product-direction-vi.md) before changing the flow. The older Apps Script/Gemini documents remain an archive; they are not the pilot backend contract. See [handoff](docs/HANDOFF.md) and [pilot implementation notes](docs/pilot-implementation-vi.md) for the current client contract, storage boundary and acceptance checks.
+- `src/corporate/content.js`: complete VI/EN/zh-Hans copy, navigation, brand story, founder-confirmed official company names and public contact channels.
+- `src/corporate/styles.css`: corporate font faces, canonical tokens and responsive layout; not loaded by the product.
+- `src/corporate/motion.js`: exact Living ASCII v0.3 mark timeline and pure scroll progress.
+- `src/corporate/motifs.js`: original procedural archetype geometry; static SVGs and canvas masks share a source.
+- `src/corporate/app.js`: shared animation scheduler, lazy artwork, pause/reduced-motion policies and legacy fragment mapping.
+- `src/corporate/pwa.js`: install guidance/native prompt, offline status, explicit update flow and remembered installed-app locale.
+- `corporate-sw.js` and `corporate.webmanifest`: corporate offline shell, distinct app identity and install metadata.
+- `scripts/render-corporate.mjs`: generates all three static locale pages, reciprocal hreflang metadata, sitemap, multilingual 404 and motif SVGs; run `npm run render:corporate` or build after editing copy/geometry.
+- `aipassport/index.html` and `src/app.js`, `src/pilot-state.js`, `src/mirror-client.js`, `src/styles.css`: preserved pilot app and API boundary.
+
+## Product continuity
+
+The existing `aipass:pilot:draft:v1` key and data format remain unchanged. Local data is origin-specific: moving from `/` to `/aipassport/` on the same hostname keeps it; switching between apex and `www` does not share storage. No hostname/DNS redirect is introduced here.
+
+The legacy `/sw.js` retirement worker remains available. Corporate pages register `/corporate-sw.js` at `/`; it caches an explicit public allowlist, migrates historical `aipass-pilot-*` caches and leaves product/API/callback/private/query routes to the network. Its revision is generated from the corporate build contents; updates wait for an explicit user action. The product keeps its narrower `/aipassport/` worker and cache. The legacy `/site.webmanifest` retains its existing installed product identity; the corporate manifest has a separate ID. API responses and arbitrary query URLs never enter either cache.
+
+Root bookmarks with `#pilot`, `#how-it-works`, `#concierge`, or the earlier story fragment IDs map to the product, preserving queries/fragments. A bare `/` intentionally opens corporate content. Unknown paths remain 404; APIs/callbacks are not blanket-redirected.
+
+## Review and release
+
+Start with [deployment handoff](docs/DEPLOYMENT_HANDOFF.md) for the exact source branch, build output, production routes and worker requirements.
+
+Read [corporate implementation report](docs/corporate-implementation.md), [company identity placement references](docs/corporate-identity-references.md), [asset sources and rights](docs/corporate-assets.md), and [the founder handoff](docs/AIPASS_HOMEPAGE_T3CODE_HANDOFF.md).
+
+The existing Vercel configuration exports `dist/` for preview. Sites migration/backend provisioning remains separate work described in [pilot implementation notes](docs/pilot-implementation-vi.md) and [pilot handoff](docs/HANDOFF.md). This refactor does not create a Sites project, backend, credentials, analytics, payment integration or DNS change. Production release follows founder review.

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff8ec" />
+    <meta name="aipass-mirror-endpoint" content="" />
+    <meta name="aipass-concierge-url" content="" />
+    <title>AIPassport — Phiếu soi hiện diện AI</title>
+    <meta
+      name="description"
+      content="Kiểm tra thông tin công khai, duyệt hồ sơ AI Passport và tạo bản nháp GBP từ cùng một bộ dữ kiện."
+    />
+    <meta property="og:title" content="AIPassport — Phiếu soi hiện diện AI" />
+    <meta
+      property="og:description"
+      content="Một phiếu soi mobile để chủ doanh nghiệp kiểm tra, duyệt và chuẩn hóa hồ sơ gốc."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aipass.io.vn/aipassport/" />
+    <meta property="og:site_name" content="AIPassport" />
+    <meta property="og:locale" content="vi_VN" />
+    <link rel="canonical" href="https://aipass.io.vn/aipassport/" />
+    <link rel="manifest" href="/aipassport/site.webmanifest" />
+    <link rel="icon" href="/favicon-32x32.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="AI Passport trang chủ"
+        ><span class="brand-mark" aria-hidden="true">AI</span
+        ><span
+          ><strong>AIPassport</strong><small>PHIẾU SOI PILOT</small></span
+        ></a
+      >
+      <button class="header-link" type="button" data-action="resume">
+        Mở bản nháp
+      </button>
+      <a class="header-link" href="/">Về AIpass ↗</a>
+    </header>
+    <main id="top">
+      <section
+        class="pilot-shell page-width"
+        id="pilot"
+        aria-labelledby="pilot-title"
+      >
+        <div class="pilot-heading">
+          <div>
+            <div class="eyebrow">Phiếu soi</div>
+            <h2 id="pilot-title">Bắt đầu từ thông tin bạn biết.</h2>
+          </div>
+          <span class="demo-badge" id="modeBadge">Bản demo</span>
+        </div>
+        <div class="progress" aria-label="Tiến độ pilot">
+          <span id="progressFill"></span>
+        </div>
+        <p class="step-label" id="stepLabel">Bước 1/4 · Nhập business</p>
+        <div id="pilotNotice" class="notice" role="status" hidden></div>
+        <div id="pilotView" class="pilot-view"></div>
+      </section>
+      <section class="hero page-width" aria-labelledby="hero-title">
+        <div class="eyebrow">Mobile-first · owner duyệt trước</div>
+        <h1 id="hero-title">
+          Làm cho khách và AI <em>hiểu đúng</em> business của bạn.
+        </h1>
+        <p class="hero-copy">
+          Phiếu soi gom thông tin công khai, chỉ ra điểm thiếu hoặc lệch, rồi
+          đưa bạn tới một hồ sơ gốc có thể duyệt trước khi tạo đầu ra.
+        </p>
+        <div class="hero-actions">
+          <button class="button primary" type="button" data-action="start">
+            Bắt đầu phiếu soi <span aria-hidden="true">→</span></button
+          ><a class="text-link" href="#how-it-works">Xem cách hoạt động</a>
+        </div>
+        <p class="trust-line">
+          Không hỏi mật khẩu, OTP hay tài khoản ngân hàng. Không hứa lên top
+          hoặc tăng doanh số.
+        </p>
+      </section>
+      <section
+        id="how-it-works"
+        class="how page-width"
+        aria-labelledby="how-title"
+      >
+        <div class="section-heading">
+          <div class="eyebrow">Luồng pilot</div>
+          <h2 id="how-title">Một bộ dữ kiện, hai đầu ra.</h2>
+        </div>
+        <div class="step-grid">
+          <article>
+            <span>01</span>
+            <h3>Phiếu soi</h3>
+            <p>
+              Nhập tên + khu vực hoặc link Maps. Xác nhận đúng chi nhánh và xem
+              nguồn sát từng nhận xét.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Hồ sơ gốc</h3>
+            <p>
+              Bổ sung dữ kiện còn thiếu, sửa phần lệch và duyệt bản hồ sơ AI
+              Passport của mình.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Hai output</h3>
+            <p>
+              Tạo bản nháp cập nhật GBP và bản xem trước Passport từ chính hồ sơ
+              đã duyệt.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        class="concierge page-width"
+        id="concierge"
+        aria-labelledby="concierge-title"
+      >
+        <div>
+          <div class="eyebrow">Pilot concierge</div>
+          <h2 id="concierge-title">Muốn có người đi cùng?</h2>
+          <p>
+            Chỉ khi kênh hỗ trợ được cấu hình, bạn mới có thể tự gửi yêu cầu qua
+            Zalo. Chưa có hệ thống tiếp nhận tự động.
+          </p>
+        </div>
+        <button class="button secondary" type="button" data-action="concierge">
+          Mở kênh hỗ trợ
+        </button>
+      </section>
+      <aside class="page-width local-controls">
+        <p>
+          Bản nháp chỉ trên thiết bị này, hết hạn sau 30 ngày. Xóa dữ liệu trình
+          duyệt sẽ mất bản nháp.
+        </p>
+        <button
+          class="button secondary"
+          type="button"
+          data-action="delete-draft"
+        >
+          Xóa bản lưu trên thiết bị
+        </button>
+        <div id="installHelp" hidden>
+          <p>
+            Đã lưu bản nháp? Có thể thêm ứng dụng vào màn hình chính nếu trình
+            duyệt hỗ trợ.
+          </p>
+          <button class="button secondary" type="button" data-action="install">
+            Hướng dẫn cài / mở lại
+          </button>
+        </div>
+      </aside>
+    </main>
+    <footer class="site-footer page-width">
+      <span>AIPassport · aipass.io.vn</span
+      ><span>Hồ sơ gốc do chủ business duyệt</span>
+    </footer>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

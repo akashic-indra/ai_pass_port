@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.aipass.io.vn/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://aipass.io.vn/</loc><xhtml:link rel="alternate" hreflang="vi" href="https://aipass.io.vn/"/><xhtml:link rel="alternate" hreflang="en" href="https://aipass.io.vn/en/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aipass.io.vn/zh/"/></url>
+  <url><loc>https://aipass.io.vn/en/</loc><xhtml:link rel="alternate" hreflang="vi" href="https://aipass.io.vn/"/><xhtml:link rel="alternate" hreflang="en" href="https://aipass.io.vn/en/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aipass.io.vn/zh/"/></url>
+  <url><loc>https://aipass.io.vn/zh/</loc><xhtml:link rel="alternate" hreflang="vi" href="https://aipass.io.vn/"/><xhtml:link rel="alternate" hreflang="en" href="https://aipass.io.vn/en/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aipass.io.vn/zh/"/></url>
+  <url><loc>https://aipass.io.vn/aipassport/</loc></url>
 </urlset>

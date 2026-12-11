@@ -1,4 +1,5 @@
 import { createMirrorClient } from "./mirror-client.js";
+import { retireLegacyWorker } from "./sw-migration.js";
 import {
   approveDraft,
   buildOutputs,
@@ -59,7 +60,8 @@ function formatTime(value) {
   }).format(new Date(value));
 }
 function scrollToPilot() {
-  $("#pilot")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  $("#pilot")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
 }
 function setNotice(message = "", kind = "") {
   notice.hidden = !message;
@@ -522,9 +524,13 @@ window.addEventListener("beforeinstallprompt", (event) => {
   installPrompt = event;
 });
 if ("serviceWorker" in navigator)
-  window.addEventListener("load", () =>
-    navigator.serviceWorker
-      .register("/sw.js", { updateViaCache: "none" })
-      .catch(() => {}),
-  );
+  window.addEventListener("load", async () => {
+    await retireLegacyWorker();
+    try {
+      await navigator.serviceWorker.register("/aipassport/sw.js", {
+        scope: "/aipassport/", updateViaCache: "none",
+      });
+    } catch { /* The online pilot remains available without offline support. */ }
+  });
+if (/^#s(?:1|2|31|32|41|42|5)$/.test(location.hash)) scrollToPilot();
 render();

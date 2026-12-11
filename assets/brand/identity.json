@@ -1,0 +1,25 @@
+{
+  "brand": "AIpass",
+  "product": "AIPassport",
+  "slogan": "Learn, and Love.",
+  "mark": "ΔℐρS",
+  "codepoints": [
+    "U+0394",
+    "U+2110",
+    "U+03C1",
+    "U+0053"
+  ],
+  "latex": "\\Delta \\mathcal I \\rho S",
+  "identifier": "AIPS",
+  "symbolicCore": [
+    "Akashic",
+    "Indra",
+    "People",
+    "System"
+  ],
+  "note": "Official company names confirmed by the founder on 2026-12-11. Symbolic core uses singular System; international company name uses Systems. Glyph mapping is brand philosophy, not a physical equation.",
+  "legalName": "Công ty TNHH MTV AIpass",
+  "internationalName": "Akashic Indra People and Systems Solutions Company Limited",
+  "abbreviatedName": "AIPASS CO., LTD.",
+  "website": "https://aipass.io.vn/"
+}

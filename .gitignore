@@ -6,3 +6,6 @@ dist/
 .dev.vars
 .dev.vars.*
 .DS_Store
+artifacts/
+test-results/
+playwright-report/

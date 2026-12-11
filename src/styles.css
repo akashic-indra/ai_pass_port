@@ -59,6 +59,7 @@ a {
   top: 0;
   z-index: 20;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
@@ -109,6 +110,7 @@ a {
   background: rgba(190, 90, 36, 0.1);
   font-size: 12px;
   font-weight: 900;
+  text-decoration: none;
 }
 .hero {
   padding-top: clamp(42px, 10vw, 96px);
