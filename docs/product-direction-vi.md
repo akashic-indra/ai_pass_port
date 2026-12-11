@@ -1,5 +1,7 @@
 # AI Passport — Định hướng sản phẩm và bàn giao pilot
 
+> **Bối cảnh mới 2026-12-11:** [brief nghiên cứu discovery](AIPASSPORT_DISCOVERY_RESEARCH_BRIEF_VI.md) ghi correction mới nhất của founder: discovery qua truy vấn không nêu tên là core duy nhất, không còn là bằng chứng phụ sau pilot. Tài liệu này giữ nguyên để giải thích phạm vi pilot cũ; không dùng nó để thu hẹp mục tiêu mới thành tạo hồ sơ/webpage.
+
 Ngày 2026-12-10 (UTC+7). Áp dụng cho triển khai tiếp theo tại `aipass.io.vn`. Tổng hợp các quyết định sản phẩm trong Checkpoint 001 và thảo luận về roadmap pilot.
 
 ## Sản phẩm

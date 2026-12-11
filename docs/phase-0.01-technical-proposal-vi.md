@@ -1,5 +1,7 @@
 # AIPassport Phase 0.01 — Đề xuất kỹ thuật toàn luồng
 
+> **Cập nhật sau thảo luận 2026-12-11:** đọc [brief nghiên cứu discovery](AIPASSPORT_DISCOVERY_RESEARCH_BRIEF_VI.md) trước. Founder xác nhận core duy nhất là giúp doanh nghiệp được tìm thấy qua truy vấn không nêu tên. Tài liệu dưới đây được soạn trước correction này; website/HTML/TXT/JSON và phép thử chủ quán đưa hồ sơ cho AI chưa chứng minh core. Định nghĩa thành phẩm, thứ tự implementation, trial/thanh toán và lựa chọn kiến trúc ở đây là giả thuyết cần xét lại, không phải quyết định đã chốt.
+
 Ngày đối chiếu tài liệu: 2026-12-11. Trạng thái: đề xuất để chốt kiến trúc, chưa phải mô tả hệ thống đã triển khai. Không provision, deploy, đổi DNS hoặc gọi API trả phí trong lượt nghiên cứu này.
 
 Vision/UX đang dùng: khách tự hỏi AI → quay lại hoàn thiện dữ kiện → nhận Passport hoàn chỉnh dùng thử → đưa Passport cho AI → thanh toán để duy trì và nhận bàn giao chính thức → hết hạn chưa trả thì gỡ/xóa theo chính sách. Homepage công ty mẹ là công việc độc lập.

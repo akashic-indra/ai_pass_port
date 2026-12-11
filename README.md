@@ -6,6 +6,10 @@ AIpass corporate homepage and the existing AIPassport pilot share one static bui
 - `/aipassport/`: preserved owner-reviewed pilot: seed → review → location confirmation → profile → approval → GBP draft + Passport preview.
 - `/api/mirror`: existing same-origin contract; no server is added by this refactor. Empty endpoint configuration remains an honest insufficient-source/manual flow, with a separate labelled example.
 
+## AIPassport product research
+
+Read the [discovery research brief](docs/AIPASSPORT_DISCOVERY_RESEARCH_BRIEF_VI.md) before proposing further product work. It records the founder's confirmed objective—discovery through queries without the business name—along with findings, unresolved concerns and research questions. Earlier pilot and technical proposals remain historical context, not proof that a webpage or an owner-supplied AI prompt achieves that objective. Corporate website work is separate.
+
 ## Development
 
 Node.js 22+.

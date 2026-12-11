@@ -1,5 +1,7 @@
 # Handoff — pilot implementation
 
+> **Product research update, 2026-12-11:** start with [the discovery research brief](AIPASSPORT_DISCOVERY_RESEARCH_BRIEF_VI.md). The founder clarified that discovery through queries without the business name is the core objective. This handoff describes the earlier pilot implementation; its scope and next steps do not establish the new product's effectiveness or approve a hosting migration.
+
 Scope: PR #6, `docs/product-direction-vi.md`. Code PR: https://github.com/batman-begun/ai_pass_port/pull/7.
 
 ## Done
