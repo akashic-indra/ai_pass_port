@@ -109,3 +109,27 @@ test("every locale has a complete translation tree and static, reciprocal SEO li
     assert.doesNotMatch(doc.querySelector("#contact").textContent, /aipass\.example/);
   }
 });
+
+test("website and pilot legal links reach the intended localized sections", async () => {
+  const { languages } = await import("../src/corporate/content.js");
+  const documentAt = async (path) =>
+    new JSDOM(await readFile(new URL(`..${path}index.html`, import.meta.url), "utf8")).window.document;
+  for (const language of languages) {
+    const path = `${language.path}legal/`;
+    const home = await documentAt(language.path);
+    const legal = await documentAt(path);
+    assert.equal(legal.documentElement.lang, language.tag);
+    assert.match(legal.querySelector('meta[name="robots"]').content, /noindex/);
+    const links = [...home.querySelectorAll(".footer-legal a")].map((link) => link.getAttribute("href"));
+    assert.deepEqual(links, [path, `${path}#privacy`, `${path}#terms`]);
+    for (const link of legal.querySelectorAll('a[href^="#"]')) {
+      assert.ok(legal.getElementById(link.hash.slice(1)), link.hash);
+    }
+    for (const section of ["commerce", "trust", "company"]) {
+      assert.ok(legal.querySelector(`#${section} .legal-pending`));
+      assert.ok(legal.querySelector(`#${section} li`));
+    }
+  }
+  const pilot = await documentAt("/aipassport/");
+  assert.equal(pilot.querySelector(".pilot-data-note a").getAttribute("href"), "/legal/#privacy");
+});

@@ -751,3 +751,15 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+.pilot-data-note {
+  margin: 10px 0 14px;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+
+.pilot-data-note a,
+.site-footer a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
