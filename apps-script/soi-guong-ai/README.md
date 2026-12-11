@@ -1,5 +1,7 @@
 # Soi Gương AI — M2 Apps Script backend
 
+> **Bối cảnh lịch sử.** Xem [định hướng ChatGPT Business Hub](../../docs/CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) cho các quyết định sản phẩm và kỹ thuật hiện hành. Nội dung dưới đây ghi lại nghiên cứu, đề xuất hoặc hành vi pilot tại thời điểm soạn.
+
 This folder contains the M2 backend skeleton and Gemini integration for the in-page “Soi Gương AI” mirror flow.
 
 ## What is included

@@ -1,5 +1,7 @@
 # Pilot implementation — 2026-12-10
 
+> **Bối cảnh lịch sử.** Xem [định hướng ChatGPT Business Hub](CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) cho các quyết định sản phẩm và kỹ thuật hiện hành. Nội dung dưới đây ghi lại nghiên cứu, đề xuất hoặc hành vi pilot tại thời điểm soạn.
+
 Áp dụng `docs/product-direction-vi.md` từ PR #6. Đây là bản pilot client để review trước khi chuyển sang ChatGPT Sites.
 
 ## Luồng có thể chạy

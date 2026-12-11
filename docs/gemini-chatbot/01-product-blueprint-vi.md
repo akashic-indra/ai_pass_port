@@ -1,5 +1,7 @@
 # Product blueprint — “Soi Gương AI”
 
+> **Bối cảnh lịch sử.** Xem [định hướng ChatGPT Business Hub](../CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) cho các quyết định sản phẩm và kỹ thuật hiện hành. Nội dung dưới đây ghi lại nghiên cứu, đề xuất hoặc hành vi pilot tại thời điểm soạn.
+
 > Phiên bản: `planning-v0.1`
 > Ngày: `2026-05-30`
 > Ngôn ngữ ưu tiên: tiếng Việt đời thường, thân thiện với chủ business low-tech.

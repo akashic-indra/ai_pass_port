@@ -1,5 +1,7 @@
 # AI Passport — Định hướng sản phẩm và bàn giao pilot
 
+> **Bối cảnh lịch sử.** Xem [định hướng ChatGPT Business Hub](CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) cho các quyết định sản phẩm và kỹ thuật hiện hành. Nội dung dưới đây ghi lại nghiên cứu, đề xuất hoặc hành vi pilot tại thời điểm soạn.
+
 Ngày 2026-12-10 (UTC+7). Áp dụng cho triển khai tiếp theo tại `aipass.io.vn`. Tổng hợp các quyết định sản phẩm trong Checkpoint 001 và thảo luận về roadmap pilot.
 
 ## Sản phẩm

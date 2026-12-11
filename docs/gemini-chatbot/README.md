@@ -1,5 +1,7 @@
 # Bộ tài liệu planning — Gemini chatbot module “Soi Gương AI”
 
+> **Bối cảnh lịch sử.** Xem [định hướng ChatGPT Business Hub](../CHATGPT_BUSINESS_HUB_DIRECTION_VI.md) cho các quyết định sản phẩm và kỹ thuật hiện hành. Nội dung dưới đây ghi lại nghiên cứu, đề xuất hoặc hành vi pilot tại thời điểm soạn.
+
 > **Hướng triển khai hiện hành:** đọc [Định hướng sản phẩm và bàn giao pilot](../product-direction-vi.md) trước. Bộ tài liệu dưới đây ghi lại blueprint M0–M2 và các guardrail kỹ thuật. Khi có khác biệt về luồng, ưu tiên hoặc tiêu chí hoàn thành pilot, áp dụng tài liệu hiện hành.
 
 > Trạng thái: **Planning blueprint + M0 technical spike đã sẵn sàng để bắt đầu M1**
